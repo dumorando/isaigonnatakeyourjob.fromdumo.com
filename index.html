@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Is AI Gonna Take Your Job?</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.slim.min.js"></script>
+    <link rel="shortcut icon" href="icon.svg" type="image/svg">
+</head>
+<body>
+    <div id="main">
+        <h1>Is AI gonna take your job?</h1>
+        <div class="row">
+            <input type="text">
+            <button id="check">Check</button>
+        </div>
+    </div>
+
+    <div id="loading">
+        <div class="loader"></div>
+    </div>
+
+    <div id="results">
+        <h1>Prolly not</h1>
+        <button id="back">Back</button>
+    </div>
+
+    <script>
+        const main = $("#main");
+        const loading = $("#loading");
+        const results = $("#results");
+
+        loading.hide();
+        results.hide();
+
+        $("#check").on('click', () => {
+            $("input").val('');
+            loading.show();
+            main.hide();
+
+            setTimeout(() => {
+                results.show();
+                loading.hide();
+            }, 2500);
+        });
+
+        $("#back").on('click', () => {
+            results.hide();
+            main.show();
+        });
+    </script>
+</body>
+</html>
